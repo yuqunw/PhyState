@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "phystate"
+version = "1.0.0"
+description = "PhyState: physics-grounded 4D latent world models from RGB (inference and evaluation)"
+readme = "README.md"
+requires-python = ">=3.11"
+license = {file = "LICENSE.md"}
+authors = [{ name = "PhyState authors" }]
+dependencies = [
+    "torch>=2.4",
+    "numpy",
+    "pillow",
+    "dinov3 @ git+https://github.com/facebookresearch/dinov3@346f38fee679c56a6888f91c51670fae61d364e0",
+]
+
+[project.optional-dependencies]
+demo = ["opencv-python", "imageio[ffmpeg]"]
+eval = ["scipy", "trimesh", "rtree", "torch-fidelity==0.4.0", "opencv-python", "h5py"]
+download = ["huggingface_hub"]
+
+[tool.setuptools]
+packages = ["phystate"]
